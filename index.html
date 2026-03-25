@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On This Day — What Happened Today in History</title>
+<meta name="description" content="Discover what happened on this day in history — major events, famous birthdays, and deaths. Updated daily with real historical facts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #080b10;
+    --surface:  #0e1117;
+    --surface2: #141820;
+    --surface3: #1c2230;
+    --accent:   #e8c97a;
+    --accent2:  #ff6b4a;
+    --blue:     #4a8fff;
+    --green:    #4affa0;
+    --text:     #d4dae8;
+    --muted:    #5a6478;
+    --border:   #1e2535;
+    --border2:  #2a3348;
+    --glow:     rgba(232,201,122,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.1) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,0.08) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.1) 0%, transparent 100%),
+      radial-gradient(600px 600px at 10% 20%, rgba(74,143,255,0.04) 0%, transparent 70%),
+      radial-gradient(600px 600px at 80% 80%, rgba(232,201,122,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(180deg, #060910 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+  }
+
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .masthead-top .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green);
+  }
+  .masthead-top .live-dot::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  .paper-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.12em;
+    line-height: 0.9;
+    padding: 20px 0 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(232,201,122,0.3));
+  }
+
+  .masthead-tagline {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+    font-weight: 300;
+  }
+
+  /* DATE NAV */
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 0 20px;
+  }
+
+  .date-nav-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .date-nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .date-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .date-nav-btn:hover::before { opacity: 0.15; }
+
+  .date-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    color: var(--accent);
+    transition: color 0.2s;
+  }
+  .date-display:hover { color: #fff; }
+  #date-picker-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    cursor: pointer;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    border-radius: 2px 2px 0 0;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); }
+  .tab-btn.active::after { left: 16px; right: 16px; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 48px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── LOADING ── */
+  .loading-state {
+    text-align: center;
+    padding: 120px 20px;
+    color: var(--muted);
+  }
+  .loader-ring {
+    width: 56px; height: 56px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 24px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-dots::after {
+    content: '';
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+  @keyframes dots { 0%,20%{content:'.'} 40%{content:'..'} 60%,100%{content:'...'} }
+
+  /* ── ERROR ── */
+  .error-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--accent2);
+    font-size: 16px;
+  }
+
+  /* ── FEATURE BLOCK ── */
+  .feature-headline {
+    display: none;
+    margin-bottom: 40px;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 36px 40px;
+    overflow: hidden;
+  }
+  .feature-headline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--blue));
+  }
+  .feature-headline::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,201,122,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .feature-headline.show { display: block; animation: fadeUp 0.5s ease; }
+
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-rule::before, .section-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-rule.red-rule { color: var(--accent2); }
+  .section-rule.red-rule::before, .section-rule.red-rule::after { background: linear-gradient(90deg, var(--border), var(--accent2), var(--border)); }
+
+  .feature-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .feature-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  .feature-title a:hover { color: var(--accent); }
+
+  .feature-year {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(232,201,122,0.1);
+    border: 1px solid rgba(232,201,122,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .feature-year::before { content: '⚡'; font-size: 10px; }
+
+  .feature-excerpt {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 680px;
+    font-weight: 300;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .stat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-item:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-item:nth-child(1)::before { background: var(--blue); }
+  .stat-item:nth-child(2)::before { background: var(--green); }
+  .stat-item:nth-child(3)::before { background: var(--accent2); }
+  .stat-item:nth-child(4)::before { background: var(--accent); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* ── GRID ── */
+  .columns-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .columns-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+
+  /* ── STORY CARD ── */
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.35s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, var(--glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .story-card:hover {
+    border-color: rgba(232,201,122,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .story-card:hover::before { opacity: 1; }
+  .story-card:hover .story-title { color: var(--accent); }
+
+  .story-year-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .story-year-tag .tag-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .story-year-tag .ago { color: var(--muted); font-weight: 400; }
+
+  .story-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .story-title a { color: inherit; text-decoration: none; }
+
+  .story-excerpt {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── PERSON CARD ── */
+  .person-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.35s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .person-card:hover {
+    border-color: rgba(74,255,160,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .person-card:hover .person-name { color: var(--green); }
+
+  .person-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .person-avatar::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--accent), var(--blue)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .person-card:hover .person-avatar::after { opacity: 1; }
+
+  .person-info { flex: 1; min-width: 0; }
+  .person-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .person-name a { color: inherit; text-decoration: none; }
+
+  .person-years {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .person-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── SIDEBAR ── */
+  .content-with-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .sidebar-strip {
+    position: sticky;
+    top: 58px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .sidebar-strip::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+  }
+
+  .sidebar-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-fact {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    transition: background 0.2s;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 0 -10px 4px;
+  }
+  .sidebar-fact:hover { background: var(--surface2); }
+  .sidebar-fact:last-child { border-bottom: none; }
+
+  .sidebar-fact-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .sidebar-fact-text {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── SEARCH & FILTERS ── */
+  .search-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 9px 16px 9px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a6478' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232,201,122,0.1);
+  }
+  .search-input::placeholder { color: var(--muted); }
+
+  .year-filter {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .era-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .era-btn:hover { border-color: var(--border2); color: var(--text); }
+  .era-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+
+  /* ── MISC ── */
+  .no-results {
+    text-align: center;
+    padding: 60px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .wiki-attr {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 24px;
+    font-weight: 300;
+    opacity: 0.6;
+  }
+  .wiki-attr a { color: var(--accent); text-decoration: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer strong { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: var(--text); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .content-with-sidebar { grid-template-columns: 1fr; }
+    .sidebar-strip { position: static; }
+  }
+  @media (max-width: 700px) {
+    .columns-grid { grid-template-columns: 1fr; }
+    .columns-grid.two-col { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .page { padding: 20px 16px 40px; }
+    .masthead { padding: 0 16px; }
+    .tabs { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span id="today-label">Loading date...</span>
+    <span class="live-dot">Live · Updated Daily</span>
+    <span>Est. Since Time Began</span>
+  </div>
+  <div class="paper-name">On This Day</div>
+  <div class="masthead-tagline">Every date has a story — discover yours</div>
+  <div class="date-nav">
+    <button class="date-nav-btn" onclick="changeDay(-1)" title="Previous day">‹</button>
+    <div class="date-display" id="date-display">
+      <input type="date" id="date-picker-input" onchange="onDatePick(this.value)">
+      Loading...
+    </div>
+    <button class="date-nav-btn" onclick="changeDay(1)" title="Next day">›</button>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('events',this)">⚔ Events</button>
+  <button class="tab-btn" onclick="switchTab('births',this)">🎂 Births</button>
+  <button class="tab-btn" onclick="switchTab('deaths',this)">✦ Deaths</button>
+  <button class="tab-btn" onclick="switchTab('all',this)">📜 All</button>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" id="stats-bar" style="display:none">
+    <div class="stat-item"><div class="stat-num" id="stat-events">—</div><div class="stat-label">Events</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-births">—</div><div class="stat-label">Births</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-deaths">—</div><div class="stat-label">Deaths</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-span">—</div><div class="stat-label">Year Span</div></div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-state" id="loading-state">
+    <div class="loader-ring"></div>
+    <div style="font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px">Fetching the Archives<span class="loading-dots"></span></div>
+    <div style="font-size:12px;color:var(--muted)">Pulling history from Wikipedia</div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-state" id="error-state" style="display:none">
+    <div style="font-size:40px;margin-bottom:12px">📜</div>
+    <div>The archives are temporarily unavailable.</div>
+    <div style="font-size:14px;margin-top:8px;color:var(--muted)">Please check your connection and <a href="#" onclick="loadDay(currentDate)" style="color:var(--gold)">try again</a>.</div>
+  </div>
+
+  <!-- CONTENT WRAPPER -->
+  <div id="content-wrapper" style="display:none">
+
+    <!-- FEATURE + SIDEBAR -->
+    <div class="content-with-sidebar">
+      <div>
+        <!-- FEATURE STORY -->
+        <div class="feature-headline" id="feature-block">
+          <div class="section-rule red-rule">Today's Headline</div>
+          <div class="feature-year" id="feature-year"></div>
+          <div class="feature-title" id="feature-title"></div>
+          <div class="feature-excerpt" id="feature-excerpt"></div>
+        </div>
+
+        <!-- SEARCH + FILTER -->
+        <div class="search-row">
+          <input class="search-input" id="search-input" type="text" placeholder="Search this day..." oninput="filterContent(this.value)">
+        </div>
+        <div class="year-filter" id="era-filters"></div>
+
+        <!-- TABS CONTENT -->
+        <div class="tab-content active" id="tab-events"></div>
+        <div class="tab-content" id="tab-births"></div>
+        <div class="tab-content" id="tab-deaths"></div>
+        <div class="tab-content" id="tab-all"></div>
+
+        <div class="wiki-attr">Data sourced from <a href="https://en.wikipedia.org" target="_blank">Wikipedia</a> via the Wikimedia API</div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar-strip" id="sidebar-strip">
+        <div class="sidebar-title">Quick Facts</div>
+        <div id="sidebar-facts"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong style="font-family:'Playfair Display',serif">On This Day</strong> &mdash;
+  History delivered daily &mdash;
+  Data from <a href="https://en.wikipedia.org" target="_blank">Wikipedia</a>
+</footer>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let currentDate = new Date();
+let allData = { events: [], births: [], deaths: [] };
+let activeTab = 'events';
+let activeEra = 'all';
+
+// ─── DATE HELPERS ─────────────────────────────────────────────────────────────
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function formatDate(d) {
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
+function formatDateShort(d) {
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+}
+function toISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function changeDay(delta) {
+  currentDate = new Date(currentDate);
+  currentDate.setDate(currentDate.getDate() + delta);
+  loadDay(currentDate);
+}
+function onDatePick(val) {
+  if (!val) return;
+  currentDate = new Date(val + 'T12:00:00');
+  loadDay(currentDate);
+}
+
+// ─── LOAD DATA ────────────────────────────────────────────────────────────────
+async function loadDay(date) {
+  // Show loading
+  document.getElementById('loading-state').style.display = 'block';
+  document.getElementById('error-state').style.display = 'none';
+  document.getElementById('content-wrapper').style.display = 'none';
+  document.getElementById('stats-bar').style.display = 'none';
+
+  // Update header
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  document.getElementById('today-label').textContent = formatDate(date);
+  document.getElementById('date-display').childNodes[1]
+    ? (document.getElementById('date-display').lastChild.textContent = formatDateShort(date))
+    : null;
+  document.getElementById('date-display').innerHTML =
+    `<input type="date" id="date-picker-input" onchange="onDatePick(this.value)" value="${toISO(date)}">${MONTHS[date.getMonth()]} ${date.getDate()}`;
+
+  try {
+    const url = `https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/${mm}/${dd}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+
+    allData.events = (data.events || []).sort((a,b) => (b.year||0) - (a.year||0));
+    allData.births = (data.births || []).sort((a,b) => (b.year||0) - (a.year||0));
+    allData.deaths = (data.deaths || []).sort((a,b) => (b.year||0) - (a.year||0));
+
+    renderAll();
+
+  } catch(e) {
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('error-state').style.display = 'block';
+  }
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function renderAll() {
+  const { events, births, deaths } = allData;
+
+  // Stats
+  const allYears = [...events, ...births, ...deaths].map(e => e.year).filter(Boolean);
+  const minY = Math.min(...allYears), maxY = Math.max(...allYears);
+  document.getElementById('stat-events').textContent = events.length;
+  document.getElementById('stat-births').textContent = births.length;
+  document.getElementById('stat-deaths').textContent = deaths.length;
+  document.getElementById('stat-span').textContent = isFinite(minY) ? `${maxY - minY}y` : '—';
+  document.getElementById('stats-bar').style.display = 'flex';
+
+  // Feature story (first/most notable event)
+  const feature = events[0];
+  if (feature) {
+    document.getElementById('feature-year').textContent = feature.year || '';
+    document.getElementById('feature-title').innerHTML = feature.pages && feature.pages[0]
+      ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(feature.pages[0].title)}" target="_blank">${feature.text}</a>`
+      : feature.text;
+    document.getElementById('feature-excerpt').textContent = feature.pages && feature.pages[0]
+      ? (feature.pages[0].extract || '').slice(0, 220) + '...'
+      : '';
+    document.getElementById('feature-block').classList.add('show');
+  }
+
+  // Era filters
+  buildEraFilters(allYears);
+
+  // Sidebar quick facts (random selection)
+  buildSidebar(events);
+
+  // Render tabs
+  renderTab('events', events);
+  renderTab('births', births);
+  renderTab('deaths', deaths);
+  renderTabAll(events, births, deaths);
+
+  // Show content
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('content-wrapper').style.display = 'block';
+
+  // Reapply active tab
+  switchTab(activeTab, document.querySelector(`.tab-btn.active`));
+}
+
+function buildEraFilters(years) {
+  const eras = [
+    { label: 'All Time', min: -Infinity, max: Infinity, key: 'all' },
+    { label: 'Ancient', min: -Infinity, max: 500, key: 'ancient' },
+    { label: 'Medieval', min: 500, max: 1500, key: 'medieval' },
+    { label: '1500s–1700s', min: 1500, max: 1800, key: 'early' },
+    { label: '1800s', min: 1800, max: 1900, key: '1800s' },
+    { label: '1900s', min: 1900, max: 2000, key: '1900s' },
+    { label: '2000s', min: 2000, max: Infinity, key: '2000s' },
+  ];
+  const el = document.getElementById('era-filters');
+  el.innerHTML = eras.map(e =>
+    `<button class="era-btn${activeEra===e.key?' active':''}" onclick="setEra('${e.key}','${e.min}','${e.max}',this)">${e.label}</button>`
+  ).join('');
+}
+
+function setEra(key, min, max, btn) {
+  activeEra = key;
+  document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterContent(document.getElementById('search-input').value);
+}
+
+function buildSidebar(events) {
+  const picks = events.filter(e => e.year).slice(0, 5);
+  document.getElementById('sidebar-facts').innerHTML = picks.map(e => `
+    <div class="sidebar-fact">
+      <div class="sidebar-fact-year">${e.year}</div>
+      <div class="sidebar-fact-text">${e.text.slice(0, 100)}${e.text.length > 100 ? '...' : ''}</div>
+    </div>
+  `).join('');
+}
+
+function getEraRange() {
+  const era = activeEra;
+  const ranges = {
+    all: [-Infinity, Infinity], ancient: [-Infinity, 500], medieval: [500, 1500],
+    early: [1500, 1800], '1800s': [1800, 1900], '1900s': [1900, 2000], '2000s': [2000, Infinity]
+  };
+  return ranges[era] || [-Infinity, Infinity];
+}
+
+function filterContent(query) {
+  const q = query.toLowerCase();
+  const [minY, maxY] = getEraRange();
+
+  const filterArr = arr => arr.filter(e => {
+    const y = e.year || 0;
+    const inEra = y >= minY && y <= maxY;
+    const inSearch = !q || e.text.toLowerCase().includes(q) ||
+      (e.pages && e.pages.some(p => p.title.toLowerCase().includes(q)));
+    return inEra && inSearch;
+  });
+
+  renderTab('events', filterArr(allData.events));
+  renderTab('births', filterArr(allData.births));
+  renderTab('deaths', filterArr(allData.deaths));
+  renderTabAll(filterArr(allData.events), filterArr(allData.births), filterArr(allData.deaths));
+}
+
+// ─── RENDER TAB ───────────────────────────────────────────────────────────────
+function renderTab(type, items) {
+  const el = document.getElementById('tab-' + type);
+  if (!items.length) {
+    el.innerHTML = '<div class="no-results">No entries found for this filter.</div>';
+    return;
+  }
+
+  if (type === 'events') {
+    const skip1 = items.slice(1); // skip feature (already shown)
+    el.innerHTML = `
+      <div class="section-rule">Historical Events</div>
+      <div class="columns-grid">
+        ${skip1.map((e, i) => storyCard(e, i)).join('')}
+      </div>`;
+  } else if (type === 'births') {
+    el.innerHTML = `
+      <div class="section-rule">Born on This Day</div>
+      <div class="columns-grid two-col">
+        ${items.map((e, i) => personCard(e, i, '🎂')).join('')}
+      </div>`;
+  } else if (type === 'deaths') {
+    el.innerHTML = `
+      <div class="section-rule">Died on This Day</div>
+      <div class="columns-grid two-col">
+        ${items.map((e, i) => personCard(e, i, '✦')).join('')}
+      </div>`;
+  }
+}
+
+function renderTabAll(events, births, deaths) {
+  const el = document.getElementById('tab-all');
+  el.innerHTML = `
+    ${events.length ? `<div class="section-rule red-rule" style="margin-bottom:16px">Events</div>
+    <div class="columns-grid" style="margin-bottom:32px">
+      ${events.slice(0,6).map((e,i) => storyCard(e,i)).join('')}
+    </div>` : ''}
+    ${births.length ? `<div class="section-rule" style="margin-bottom:16px">Births</div>
+    <div class="columns-grid two-col" style="margin-bottom:32px">
+      ${births.slice(0,6).map((e,i) => personCard(e,i,'🎂')).join('')}
+    </div>` : ''}
+    ${deaths.length ? `<div class="section-rule" style="margin-bottom:16px">Deaths</div>
+    <div class="columns-grid two-col">
+      ${deaths.slice(0,6).map((e,i) => personCard(e,i,'✦')).join('')}
+    </div>` : ''}
+  `;
+}
+
+function storyCard(e, i) {
+  const page = e.pages && e.pages[0];
+  const excerpt = page ? (page.extract || '').slice(0, 120) : '';
+  const link = page ? `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title)}` : '#';
+  const ago = e.year ? `${new Date().getFullYear() - e.year} years ago` : '';
+  return `
+    <div class="story-card" style="animation-delay:${i*0.04}s" onclick="window.open('${link}','_blank')">
+      <div class="story-year-tag"><span class="tag-dot"></span>${e.year || '?'} <span class="ago">${ago}</span></div>
+      <div class="story-title"><a href="${link}" target="_blank" onclick="event.stopPropagation()">${e.text.slice(0,120)}${e.text.length>120?'…':''}</a></div>
+      ${excerpt ? `<div class="story-excerpt">${excerpt}…</div>` : ''}
+    </div>`;
+}
+
+function personCard(e, i, icon) {
+  const page = e.pages && e.pages[0];
+  const thumb = page && page.thumbnail ? page.thumbnail.source : '';
+  const link = page ? `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title)}` : '#';
+  const desc = page ? (page.description || page.extract && page.extract.slice(0,80) || '') : '';
+  const born = e.year || '?';
+  const died = page && page.death_year ? ` – ${page.death_year}` : '';
+  return `
+    <div class="person-card" style="animation-delay:${i*0.04}s" onclick="window.open('${link}','_blank')">
+      <div class="person-avatar">
+        ${thumb ? `<img src="${thumb}" alt="${e.text}" loading="lazy">` : icon}
+      </div>
+      <div class="person-info">
+        <div class="person-name"><a href="${link}" target="_blank" onclick="event.stopPropagation()">${e.text.split(',')[0].trim()}</a></div>
+        <div class="person-years">${born}${died}</div>
+        <div class="person-desc">${desc.slice(0,100)}${desc.length>100?'…':''}</div>
+      </div>
+    </div>`;
+}
+
+// ─── TAB SWITCHING ────────────────────────────────────────────────────────────
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+
+  // Show/hide feature only on events tab
+  const fb = document.getElementById('feature-block');
+  if (tab === 'events') fb.classList.add('show');
+  else fb.classList.remove('show');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadDay(currentDate);
+</script>
+</body>
+</html>
